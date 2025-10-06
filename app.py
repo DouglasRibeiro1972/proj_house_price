@@ -24,7 +24,29 @@ numberofschools = st.number_input("Number of schools nearby", min_value = 0, val
 st.divider()
 
 
+#X = [[bedrooms, bathrooms,  livingarea, condition, numberofschools]]
+
+
 predictbutton = st.button("Predict!")
+
+if predictbutton:
+    
+    st.balloons()
+    
+
+    X = [[bedrooms, bathrooms,  livingarea, condition, numberofschools]]
+
+    
+    X_array = np.array(X)
+    
+    prediction = model.predict(X_array)[0]
+    
+    st.write(f"Price prediction is{prediction: ,.2f}")
+    
+
+else:
+    st.write("Please use predict button after entering values")
+
 
 
 
